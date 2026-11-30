@@ -33,8 +33,8 @@ export default function FinancingPage() {
           lead="Not sure how to pay for your new home? Answer a few financing questions and a member of our team will reach out to talk through your options."
         />
 
-        <section id="financing" className="scroll-mt-24 bg-band px-4 py-16 sm:px-6 md:py-20">
-          <div className="mx-auto grid max-w-[1280px] gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+        <section id="financing" className="scroll-mt-24 bg-band px-4 py-16 sm:px-6 lg:px-8 md:py-20">
+          <div className="mx-auto grid max-w-[1216px] gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
             <div>
               <h2 className="display text-[clamp(2.2rem,4vw,3rem)]">Request financing info</h2>
               <ul className="mt-6 grid gap-3 text-[17px] text-ink-soft">

@@ -45,8 +45,8 @@ export default function ContactPage() {
           }
         />
 
-        <section className="px-4 py-20 sm:px-6">
-          <div className="mx-auto grid max-w-[1280px] gap-10 lg:grid-cols-2">
+        <section className="px-4 py-20 sm:px-6 lg:px-8">
+          <div className="mx-auto grid max-w-[1216px] gap-10 lg:grid-cols-2">
             <div>
               <h2 className="display text-[clamp(2.2rem,4vw,3rem)]">Visit us</h2>
               <address className="mt-6 space-y-4 text-lg not-italic text-muted">
@@ -70,7 +70,7 @@ export default function ContactPage() {
                 </dl>
               </address>
             </div>
-            <div className="aspect-[4/3] overflow-hidden rounded-2xl border border-line bg-band">
+            <div className="aspect-[4/3] overflow-hidden border border-line bg-band">
               <iframe
                 src={mapSrc}
                 title={`Map to ${site.fullName}`}
@@ -82,12 +82,12 @@ export default function ContactPage() {
           </div>
         </section>
 
-        <section className="bg-band px-4 py-20 sm:px-6">
-          <div className="mx-auto max-w-[1280px]">
+        <section className="bg-band px-4 py-20 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-[1216px]">
             <h2 className="display text-[clamp(2.2rem,4vw,3rem)]">Meet the team</h2>
             <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
               {team.map((m) => (
-                <article key={m.name} className="rounded-3xl border border-line bg-cream p-7">
+                <article key={m.name} className="border border-line bg-cream p-7">
                   <h3 className="display text-[26px]">{m.name}</h3>
                   {"role" in m && <p className="mt-1 text-sm font-medium tracking-wide text-clay uppercase">{m.role}</p>}
                   {"bio" in m && <p className="mt-3 leading-relaxed text-muted">{m.bio}</p>}

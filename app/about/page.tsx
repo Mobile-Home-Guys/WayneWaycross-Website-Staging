@@ -11,7 +11,7 @@ import { pageMetadata } from "../lib/seo";
 import { site } from "../lib/site";
 
 export const metadata = pageMetadata({
-  title: `About ${site.fullName}: Mobile Home Dealer in Waycross, GA`,
+  title: `About Us: Mobile Home Dealer in Waycross, GA | ${site.fullName}`,
   description:
     "Wayne Frier Home Center of Waycross is the exclusive Live Oak Homes retailer in Waycross, GA, one of the largest inventories of manufactured homes in the Southeast, and homes built right here in the Waycross area.",
   path: "/about",
@@ -70,9 +70,9 @@ export default function AboutPage() {
           }
         />
 
-        <section className="px-4 py-24 sm:px-6">
-          <div className="mx-auto grid max-w-[1280px] items-center gap-14 lg:grid-cols-2">
-            <Reveal variant="reveal-window" className="relative aspect-[4/3] overflow-hidden rounded-2xl">
+        <section className="px-4 py-24 sm:px-6 lg:px-8">
+          <div className="mx-auto grid max-w-[1216px] items-center gap-14 lg:grid-cols-2">
+            <Reveal variant="reveal-window" className="relative aspect-[4/3] overflow-hidden">
               <Image
                 src="/homes/arlington/0.jpg"
                 alt="Inside a Live Oak home at Wayne Frier Home Center of Waycross"
@@ -109,7 +109,7 @@ export default function AboutPage() {
 
           <Reveal as="dl" delay={150} className="mx-auto mt-20 grid max-w-[1280px] gap-5 sm:grid-cols-3">
             {stats.map((s) => (
-              <div key={s.label} className="rounded-3xl border border-line bg-card px-6 py-8 text-center">
+              <div key={s.label} className="border border-line bg-card px-6 py-8 text-center">
                 <dt className="sr-only">{s.label}</dt>
                 <dd className="display text-5xl text-clay">{s.value}</dd>
                 <dd className="mt-2 text-sm text-muted">{s.label}</dd>
@@ -118,14 +118,14 @@ export default function AboutPage() {
           </Reveal>
         </section>
 
-        <section className="bg-band px-4 py-24 sm:px-6">
-          <div className="mx-auto max-w-[1280px]">
+        <section className="bg-band px-4 py-24 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-[1216px]">
             <Reveal as="h2" className="display text-center text-[clamp(2.4rem,4.5vw,3.5rem)]">
               What we offer
             </Reveal>
             <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {services.map((s, i) => (
-                <Reveal key={s.title} delay={i * 90} className="rounded-3xl border border-line bg-cream p-7">
+                <Reveal key={s.title} delay={i * 90} className="border border-line bg-cream p-7">
                   <span className="grid h-12 w-12 place-items-center rounded-full bg-blush text-clay">
                     <s.icon className="h-5 w-5" />
                   </span>

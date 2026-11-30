@@ -73,8 +73,8 @@ export default async function DesignPage({ params }: Props) {
           </div>
           <div className="h-1.5 bg-clay" />
         </section>
-        <section className="px-4 py-12 sm:px-6 md:py-16">
-          <div className="mx-auto max-w-[1280px]">
+        <section className="px-4 py-12 sm:px-6 lg:px-8 md:py-16">
+          <div className="mx-auto max-w-[1216px]">
             <HomeDesigner
               slug={home.slug}
               name={home.name}

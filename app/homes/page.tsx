@@ -31,8 +31,8 @@ export default function HomesPage() {
           }
         />
 
-        <section className="px-4 pt-10 pb-8 sm:px-6">
-          <div className="mx-auto max-w-[1280px]">
+        <section className="px-4 pt-10 pb-8 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-[1216px]">
             <HomesBrowser />
           </div>
         </section>

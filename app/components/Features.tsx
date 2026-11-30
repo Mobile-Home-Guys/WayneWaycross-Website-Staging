@@ -12,7 +12,7 @@ const features = [
   {
     icon: HouseIcon,
     title: "Homes for every family",
-    body: "Singlewide, doublewide and triplewide floor plans, from cozy two-bedrooms to five-bedroom family homes.",
+    body: "Single wide, double wide and triple wide floor plans, from cozy two-bedrooms to five-bedroom family homes.",
   },
   {
     icon: ShieldIcon,
