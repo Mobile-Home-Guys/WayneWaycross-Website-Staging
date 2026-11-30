@@ -7,6 +7,12 @@ export const googleWriteReviewUrl = `https://search.google.com/local/writereview
 
 export const MIN_RATING = 4;
 
+/**
+ * Reviews the dealership chose not to show on the site, by reviewer name. Benjamin, Nov 30 2026:
+ * Beverly Pharr's review praises the store but rates the Live Oak home itself 3 stars.
+ */
+const HIDDEN_AUTHORS = new Set(["beverly pharr"]);
+
 export type Review = {
   author: string;
   avatar: string | null;
@@ -108,7 +114,7 @@ export async function getReviews(): Promise<ReviewSummary> {
 
   const seen = new Set<string>();
   const reviews = [...(places?.reviews ?? []), ...feed, ...(snapshot as Review[])]
-    .filter((r) => r.rating >= MIN_RATING && r.text)
+    .filter((r) => r.rating >= MIN_RATING && r.text && !HIDDEN_AUTHORS.has(r.author.trim().toLowerCase()))
     .filter((r) => {
       const k = `${r.author.toLowerCase()}|${r.text.slice(0, 40).toLowerCase()}`;
       if (seen.has(k)) return false;
