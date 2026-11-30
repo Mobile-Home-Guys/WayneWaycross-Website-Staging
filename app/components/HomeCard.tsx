@@ -13,11 +13,12 @@ export function DesignButton({ home, className = "" }: { home: Home; className?:
   return (
     <Link
       href={`/homes/${home.slug}/design`}
+      aria-label={`Design the ${home.name} online`}
       className={`btn btn-red relative z-20 w-full justify-center gap-3 px-5 py-3 ${className}`}
     >
       <RollerIcon className="h-6 w-6 shrink-0" />
       <span className="flex flex-col items-start text-left leading-tight">
-        <span>Design your {home.name}</span>
+        <span>Design this home</span>
         <span className="mt-0.5 text-[13px] font-medium tracking-normal normal-case opacity-85 [font-family:var(--font-barlow)]">
           {rooms > 1 ? `Pick colors in ${rooms} rooms` : "Pick your colors"}
         </span>

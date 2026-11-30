@@ -212,7 +212,7 @@ const buyerTypes = [
 ];
 
 const field =
-  "h-13 w-full rounded-2xl border border-line bg-white px-4 text-[16px] text-ink placeholder:text-muted/70 outline-none transition-colors focus:border-clay";
+  "h-13 w-full border border-line bg-white px-4 text-[16px] text-ink placeholder:text-muted/70 outline-none transition-colors focus:border-clay";
 
 export default function HomeDesigner({
   slug,
@@ -403,7 +403,7 @@ export default function HomeDesigner({
     <div className="grid gap-8 lg:grid-cols-[1.55fr_1fr] lg:items-start">
       {/* The photo */}
       <div className="lg:sticky lg:top-28">
-        <div className="relative overflow-hidden rounded-2xl border border-line bg-band">
+        <div className="relative overflow-hidden border border-line bg-band">
           <canvas
             ref={canvas}
             role="img"
@@ -436,7 +436,7 @@ export default function HomeDesigner({
                   type="button"
                   onClick={() => setPhotoKey(k)}
                   aria-pressed={k === photoKey}
-                  className={`rounded-lg border px-4 py-1.5 text-sm font-bold transition-colors ${
+                  className={`border px-4 py-1.5 text-sm font-bold transition-colors ${
                     k === photoKey ? "border-night bg-night text-white" : "border-line bg-card text-ink hover:border-clay/40"
                   }`}
                 >
@@ -450,7 +450,7 @@ export default function HomeDesigner({
       </div>
 
       {/* The step */}
-      <div className="rounded-2xl border border-line bg-white p-6 shadow-[0_30px_60px_-40px_rgba(13,21,32,0.45)] sm:p-8">
+      <div className="border border-line bg-white p-6 shadow-[0_30px_60px_-40px_rgba(13,21,32,0.45)] sm:p-8">
         <div className="flex gap-1.5" aria-hidden>
           {[...groups, null].map((g, i) => (
             <span key={g?.material ?? "review"} className={`h-1.5 flex-1 rounded-full ${i <= step ? "bg-clay" : "bg-line"}`} />
@@ -476,7 +476,7 @@ export default function HomeDesigner({
                       className="group block w-full text-left"
                     >
                       <span
-                        className={`relative block aspect-square overflow-hidden rounded-2xl border-2 transition-colors ${
+                        className={`relative block aspect-square overflow-hidden border-2 transition-colors ${
                           on ? "border-clay" : "border-line group-hover:border-clay/40"
                         }`}
                         style={{
@@ -504,7 +504,7 @@ export default function HomeDesigner({
         {onReview && status !== "sent" && (
           <>
             <h2 className="display mt-2 text-[clamp(2rem,3.4vw,2.6rem)]">Your {name}</h2>
-            <ul className="mt-5 divide-y divide-line rounded-2xl border border-line bg-white">
+            <ul className="mt-5 divide-y divide-line border border-line bg-white">
               {groups.map((g, i) => {
                 const f = finishOf(g);
                 return (
@@ -515,7 +515,7 @@ export default function HomeDesigner({
                       className="flex w-full items-center gap-3 px-4 py-2.5 text-left hover:bg-cream"
                     >
                       <span
-                        className="h-7 w-7 shrink-0 overflow-hidden rounded-lg border border-line"
+                        className="h-7 w-7 shrink-0 overflow-hidden border border-line"
                         style={{ background: f.color ?? "#fff" }}
                       >
                         {f.swatch && <img src={f.swatch} alt="" className="h-full w-full object-cover" />}
@@ -550,7 +550,7 @@ export default function HomeDesigner({
               <button
                 type="submit"
                 disabled={status === "sending"}
-                className="flex h-13 w-full items-center justify-center gap-2.5 rounded-lg bg-clay font-bold text-white transition-colors hover:bg-clay-dark disabled:opacity-70"
+                className="flex h-13 w-full items-center justify-center gap-2.5 bg-clay font-bold text-white transition-colors hover:bg-clay-dark disabled:opacity-70"
               >
                 <SendIcon className="h-5 w-5" />
                 {status === "sending" ? "Sending…" : "Send my design"}
@@ -589,7 +589,7 @@ export default function HomeDesigner({
             type="button"
             onClick={() => setStep((s) => Math.max(0, s - 1))}
             disabled={step === 0}
-            className="rounded-lg border border-ink/15 bg-white px-6 py-3 font-bold text-ink transition-colors hover:border-clay/40 disabled:invisible"
+            className="border border-ink/15 bg-white px-6 py-3 font-bold text-ink transition-colors hover:border-clay/40 disabled:invisible"
           >
             Back
           </button>
@@ -597,7 +597,7 @@ export default function HomeDesigner({
             <button
               type="button"
               onClick={() => setStep((s) => s + 1)}
-              className="group inline-flex items-center gap-2 rounded-lg bg-clay px-7 py-3 font-bold text-white transition-colors hover:bg-clay-dark"
+              className="group inline-flex items-center gap-2 bg-clay px-7 py-3 font-bold text-white transition-colors hover:bg-clay-dark"
             >
               {step === groups.length - 1 ? "See my design" : "Next"}
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />

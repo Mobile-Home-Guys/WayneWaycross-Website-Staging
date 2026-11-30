@@ -85,10 +85,10 @@ export default function UpgradesPage() {
           }
         />
 
-        <section className="px-4 py-20 sm:px-6">
-          <div className="mx-auto grid max-w-[1280px] gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <section className="px-4 py-20 sm:px-6 lg:px-8">
+          <div className="mx-auto grid max-w-[1216px] gap-6 md:grid-cols-2 lg:grid-cols-3">
             {groups.map((g, i) => (
-              <Reveal key={g.title} delay={i * 80} className="rounded-3xl border border-line bg-card p-8">
+              <Reveal key={g.title} delay={i * 80} className="border border-line bg-card p-8">
                 <h2 className="display text-[28px]">{g.title}</h2>
                 <ul className="mt-5 space-y-3">
                   {g.items.map((it) => (

@@ -1,10 +1,10 @@
 /**
  * Home models on the lot, scraped from waynefrierwaycross.com (size and series pages).
- * Photos are self-hosted under /public/homes/<slug>/. `section` is only set for homes the
- * dealership lists on its Singlewides, Doublewides or Triplewides pages.
+ * Photos are self-hosted under /public/homes/<slug>/. `section` comes from the dealership's
+ * Singlewides, Doublewides or Triplewides pages, or else from the home's width on the lot map.
  */
 import raw from "./homes.json";
-import { lotSlugs } from "./lot";
+import { lot, lotSlugs } from "./lot";
 
 export type Section = "Single wide" | "Double wide" | "Triple wide";
 
@@ -41,8 +41,12 @@ export type Home = {
 
 const MARKDOWNS: Record<string, number> = { tundra: 8000, horizon: 6500 };
 
+/** Homes the dealership's size pages leave out still have a size on the lot map, so they still get a type. */
+const lotSection = new Map(lot.flatMap((l) => (l.slug ? [[l.slug, l.section] as const] : [])));
+
 export const homes: Home[] = (raw as Omit<Home, "markdown" | "onLot">[]).map((h) => ({
   ...h,
+  section: h.section ?? lotSection.get(h.slug) ?? null,
   markdown: MARKDOWNS[h.slug],
   onLot: lotSlugs.has(h.slug),
 }));

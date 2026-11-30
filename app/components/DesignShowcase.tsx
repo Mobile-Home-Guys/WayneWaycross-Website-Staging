@@ -42,7 +42,7 @@ export default function DesignShowcase() {
           <ol className="grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
             {steps.map(([title, body], i) => (
               <li key={title} className="flex gap-4 border-l-4 border-clay bg-white/[0.05] p-4">
-                <span className="text-3xl leading-none font-bold text-clay [font-family:var(--font-condensed)]">
+                <span className="w-5 shrink-0 text-3xl leading-none font-bold text-clay [font-family:var(--font-condensed)]">
                   {i + 1}
                 </span>
                 <span>
@@ -71,7 +71,7 @@ export default function DesignShowcase() {
                     sizes="(min-width: 1280px) 200px, (min-width: 1024px) 25vw, (min-width: 640px) 33vw, 70vw"
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                   />
-                  <span className="tag absolute top-2 left-2 bg-white text-ink">{DESIGNER_SERIES[h.slug]} Series</span>
+                  <span className="tag absolute top-2 left-2 bg-white text-ink">{h.series[0] ?? `${DESIGNER_SERIES[h.slug]} Series`}</span>
                 </span>
                 <span className="flex flex-1 flex-col p-3.5">
                   <span className="text-2xl leading-none font-bold uppercase [font-family:var(--font-condensed)]">

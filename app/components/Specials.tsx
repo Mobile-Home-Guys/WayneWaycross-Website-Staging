@@ -13,7 +13,7 @@ export default function Specials() {
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <p className="eyebrow">Specials</p>
-            <h2 className="mt-2 text-4xl md:text-6xl">Marked down on our lot</h2>
+            <h2 className="mt-2 text-4xl md:text-6xl">Marked down now</h2>
             <p className="mt-3 max-w-xl text-lg text-muted">Available for a limited time. Call for current specials.</p>
           </div>
           <Link href="/specials" className="btn btn-ink group self-start px-5 py-2.5 md:self-auto">

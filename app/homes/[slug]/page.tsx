@@ -112,8 +112,8 @@ export default async function HomePage({ params }: Props) {
           <div className="h-1.5 bg-clay" />
         </section>
 
-        <section className="px-4 py-14 sm:px-6 md:py-20">
-          <div className="mx-auto grid max-w-[1280px] gap-10 lg:grid-cols-[1.6fr_1fr] lg:items-start">
+        <section className="px-4 py-14 sm:px-6 lg:px-8 md:py-20">
+          <div className="mx-auto grid max-w-[1216px] gap-10 lg:grid-cols-[1.6fr_1fr] lg:items-start">
             <Gallery images={home.images} alt={homeAlt(home)} />
             <aside className="space-y-4 lg:sticky lg:top-28">
               <div className="border-t-4 border-clay bg-band p-7">
@@ -173,9 +173,9 @@ export default async function HomePage({ params }: Props) {
           </div>
         </section>
 
-        <section id="quote" className="scroll-mt-24 bg-band px-4 py-16 sm:px-6 md:py-20">
+        <section id="quote" className="scroll-mt-24 bg-band px-4 py-16 sm:px-6 lg:px-8 md:py-20">
           <span id="get-this-home" className="block scroll-mt-24" aria-hidden />
-          <div className="mx-auto grid max-w-[1280px] gap-10 lg:grid-cols-[1fr_1.4fr] lg:items-start">
+          <div className="mx-auto grid max-w-[1216px] gap-10 lg:grid-cols-[1fr_1.4fr] lg:items-start">
             <div>
               <p className="eyebrow">Get a quote</p>
               <h2 className="display mt-4 text-[clamp(2.2rem,4vw,3.2rem)]">Get a quote on the {home.name}</h2>
@@ -198,8 +198,8 @@ export default async function HomePage({ params }: Props) {
           </div>
         </section>
 
-        <section id="financing" className="scroll-mt-24 px-4 py-16 sm:px-6 md:py-20">
-          <div className="mx-auto grid max-w-[1280px] gap-10 lg:grid-cols-[1fr_1.4fr] lg:items-start">
+        <section id="financing" className="scroll-mt-24 px-4 py-16 sm:px-6 lg:px-8 md:py-20">
+          <div className="mx-auto grid max-w-[1216px] gap-10 lg:grid-cols-[1fr_1.4fr] lg:items-start">
             <div>
               <p className="eyebrow">Financing</p>
               <h2 className="display mt-4 text-[clamp(2.2rem,4vw,3.2rem)]">Request financing info</h2>
@@ -223,11 +223,11 @@ export default async function HomePage({ params }: Props) {
         </section>
 
         {home.tour && (
-          <section className="px-4 pb-20 sm:px-6">
-            <div className="mx-auto max-w-[1280px]">
+          <section className="px-4 pb-20 sm:px-6 lg:px-8">
+            <div className="mx-auto max-w-[1216px]">
               <p className="eyebrow">Virtual tour</p>
               <h2 className="display mt-4 text-[clamp(2.2rem,4vw,3rem)]">Take a 3D tour</h2>
-              <div className="relative mt-8 aspect-video overflow-hidden rounded-2xl border border-line bg-band">
+              <div className="relative mt-8 aspect-video overflow-hidden border border-line bg-band">
                 <iframe
                   src={`https://my.matterport.com/show/?m=${home.tour}`}
                   title={`${home.name} 3D tour`}
@@ -242,8 +242,8 @@ export default async function HomePage({ params }: Props) {
         )}
 
         {similar.length > 0 && (
-          <section className="bg-band px-4 py-20 sm:px-6">
-            <div className="mx-auto max-w-[1280px]">
+          <section className="bg-band px-4 py-20 sm:px-6 lg:px-8">
+            <div className="mx-auto max-w-[1216px]">
               <p className="eyebrow">Keep looking</p>
               <h2 className="display mt-4 text-[clamp(2.2rem,4vw,3rem)]">Similar homes</h2>
               <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

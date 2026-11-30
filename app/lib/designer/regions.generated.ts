@@ -215,8 +215,8 @@ export const designerRegions: Record<string, DesignerPhotos> = {
         },
         "battens": {
           "mask": "/designer/cobblestone/exterior-2-battens.png",
-          "ref": 0.8902,
-          "asBuilt": "#E1E4E4"
+          "ref": 0.8804,
+          "asBuilt": "#DEE1E2"
         }
       }
     },
@@ -352,8 +352,8 @@ export const designerRegions: Record<string, DesignerPhotos> = {
       "regions": {
         "walls": {
           "mask": "/designer/defender/living-walls.png",
-          "ref": 0.5996,
-          "asBuilt": "#9A989B"
+          "ref": 0.6009,
+          "asBuilt": "#9B999B"
         },
         "flooring": {
           "mask": "/designer/defender/living-flooring.png",
@@ -400,6 +400,11 @@ export const designerRegions: Record<string, DesignerPhotos> = {
           "mask": "/designer/dogwood/exterior-siding.png",
           "ref": 0.3838,
           "asBuilt": "#4C6A74"
+        },
+        "battens": {
+          "mask": "/designer/dogwood/exterior-battens.png",
+          "ref": 0.7313,
+          "asBuilt": "#A4BFDB"
         }
       }
     },
@@ -1164,8 +1169,8 @@ export const designerRegions: Record<string, DesignerPhotos> = {
       "regions": {
         "vanity": {
           "mask": "/designer/quail-ridge/bath-vanity.png",
-          "ref": 0.7608,
-          "asBuilt": "#C1C2C3"
+          "ref": 0.7686,
+          "asBuilt": "#C4C4C5"
         },
         "vanitytop": {
           "mask": "/designer/quail-ridge/bath-vanitytop.png",
@@ -1191,8 +1196,8 @@ export const designerRegions: Record<string, DesignerPhotos> = {
       "regions": {
         "siding": {
           "mask": "/designer/raven/exterior-siding.png",
-          "ref": 0.6935,
-          "asBuilt": "#B4AFB0"
+          "ref": 0.6934,
+          "asBuilt": "#B4AFAF"
         },
         "battens": {
           "mask": "/designer/raven/exterior-battens.png",
@@ -1483,7 +1488,7 @@ export const designerRegions: Record<string, DesignerPhotos> = {
       "regions": {
         "cabinets": {
           "mask": "/designer/titan/kitchen-cabinets.png",
-          "ref": 0.7323,
+          "ref": 0.7298,
           "asBuilt": "#BCBBB6"
         },
         "counters": {
@@ -1498,8 +1503,8 @@ export const designerRegions: Record<string, DesignerPhotos> = {
         },
         "flooring": {
           "mask": "/designer/titan/kitchen-flooring.png",
-          "ref": 0.7759,
-          "asBuilt": "#C9C4C7"
+          "ref": 0.7726,
+          "asBuilt": "#C8C3C7"
         }
       }
     },

@@ -121,6 +121,7 @@ export function Footer() {
     { href: "/homes?show=lot", label: "On our lot" },
     { href: "/#design", label: "Design online" },
     { href: "/specials", label: "Specials" },
+    { href: "/financing", label: "Financing" },
     { href: "/upgrades", label: "Upgrades" },
   ];
   const company = [
