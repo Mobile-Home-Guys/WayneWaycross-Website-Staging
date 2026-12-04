@@ -1,7 +1,14 @@
 import { writeLead } from "../../lib/ghl";
 
-const REQUIRED = ["name", "email", "phone", "buyerType"] as const;
-const FIELDS = [...REQUIRED, "budget", "location", "home"] as const;
+const REQUIRED = ["name", "email", "phone"] as const;
+const FIELDS = [...REQUIRED, "buyerType", "budget", "location", "home", "where", "timeline", "pay"] as const;
+
+/** The designer's three taps at the end, as they read in GHL. */
+const DESIGNER_QUESTIONS = [
+  ["where", "Where do you picture your new home?"],
+  ["timeline", "When would you love to move in?"],
+  ["pay", "How are you thinking of paying?"],
+] as const;
 
 /**
  * Receives quote requests from the closing-section form, and from the home designer
@@ -17,27 +24,33 @@ export async function POST(request: Request) {
   for (const k of FIELDS) lead[k] = String(body[k] ?? "").trim().slice(0, 300);
   const design = String(body.design ?? "").trim().slice(0, 2000);
   if (design) lead.design = design;
-  if (REQUIRED.some((k) => !lead[k]) || !/^\S+@\S+\.\S+$/.test(lead.email)) {
+  const fromDesigner = Boolean(lead.design);
+  /* The closing-section form asks "What best describes you?"; the designer asks its three taps instead. */
+  const asked: string[] = fromDesigner ? DESIGNER_QUESTIONS.map(([k]) => k) : ["buyerType"];
+  if ([...REQUIRED, ...asked].some((k) => !lead[k]) || !/^\S+@\S+\.\S+$/.test(lead.email)) {
     return Response.json({ error: "Missing required fields" }, { status: 400 });
   }
 
-  const fromDesigner = Boolean(lead.design);
   const ghl = await writeLead({
     name: lead.name,
     email: lead.email,
     phone: lead.phone,
     source: fromDesigner ? "Website – Home Designer" : "Website – Quote Form",
     tags: ["website lead", fromDesigner ? "home designer" : "quote form"],
-    answers: [
-      ["What best describes you?", lead.buyerType],
-      ["What's your budget?", lead.budget],
-    ],
+    answers: fromDesigner
+      ? DESIGNER_QUESTIONS.map(([k, label]) => [label, lead[k]] as [string, string])
+      : [
+          ["What best describes you?", lead.buyerType],
+          ["What's your budget?", lead.budget],
+        ],
     note: [
       fromDesigner ? `Website lead – Home designer: ${lead.home}\n` : "Website lead – Quote form\n",
       `Name: ${lead.name}`,
       `Phone: ${lead.phone}`,
       `Email: ${lead.email}`,
-      `What best describes you? ${lead.buyerType}`,
+      ...(fromDesigner
+        ? DESIGNER_QUESTIONS.map(([k, label]) => `${label} ${lead[k]}`)
+        : [`What best describes you? ${lead.buyerType}`]),
       lead.budget && `Budget: ${lead.budget}`,
       lead.location && `Location: ${lead.location}`,
       lead.home && !fromDesigner && `Home: ${lead.home}`,

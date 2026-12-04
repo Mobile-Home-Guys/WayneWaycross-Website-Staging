@@ -4,7 +4,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import type { DesignerPhotos, Finish, Material, MaterialGroup } from "../lib/designer/types";
 import { site } from "../lib/site";
-import { ArrowRight, Check, ChevronDown, SendIcon } from "./Icons";
+import { ArrowRight, Check, SendIcon } from "./Icons";
 
 /**
  * The home designer, one surface at a time: "Pick the siding color", the
@@ -203,13 +203,48 @@ function spotlight(o: Uint8ClampedArray, mask: Uint8Array, amount: number) {
   }
 }
 
-const buyerTypes = [
-  "First-time home buyer",
-  "I have land, need a home",
-  "I need a home & land",
-  "Upgrading my current home",
-  "Investor",
-];
+/**
+ * Three plain taps at the end, so a buyer who has just pictured their home
+ * isn't handed a questionnaire. Each answer still tells the sales team
+ * where the home goes, how soon, and how it's paid for.
+ */
+const QUESTIONS = [
+  {
+    name: "where",
+    label: "Where do you picture your new home?",
+    choices: ["On my own land", "I'm still looking for land", "In a community or park", "Not sure yet"],
+  },
+  {
+    name: "timeline",
+    label: "When would you love to move in?",
+    choices: ["As soon as I can", "In a few months", "Later this year", "Just dreaming for now"],
+  },
+  {
+    name: "pay",
+    label: "How are you thinking of paying?",
+    choices: ["Cash", "I'm already approved", "I'd like help with financing", "Not sure yet"],
+  },
+] as const;
+
+type QuestionName = (typeof QUESTIONS)[number]["name"];
+
+/** The real door a cabinet finish comes with, under the cabinet choices. */
+function DoorCard({ finish }: { finish: Finish }) {
+  if (!finish.door) return null;
+  return (
+    <div className="mt-5 flex items-center gap-4 border border-line bg-cream p-3">
+      <img
+        src={finish.door.image}
+        alt={`${finish.label} cabinet door`}
+        className="h-[92px] w-[72px] shrink-0 border border-line bg-[#f4f2ee] object-contain"
+      />
+      <p className="text-sm leading-snug text-muted">
+        <span className="block font-bold text-ink">Your door: {finish.door.style.toLowerCase()}</span>
+        The photo shows {finish.label} on this home&rsquo;s own cabinets. Your {finish.label} cabinets come with this door.
+      </p>
+    </div>
+  );
+}
 
 const field =
   "h-13 w-full border border-line bg-white px-4 text-[16px] text-ink placeholder:text-muted/70 outline-none transition-colors focus:border-clay";
@@ -238,6 +273,8 @@ export default function HomeDesigner({
   const [original, setOriginal] = useState(false);
   const [spot, setSpot] = useState(0);
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [answers, setAnswers] = useState<Partial<Record<QuestionName, string>>>({});
+  const [missing, setMissing] = useState(false);
 
   const canvas = useRef<HTMLCanvasElement>(null);
   const cache = useRef<Record<string, Promise<Loaded>>>({});
@@ -375,10 +412,18 @@ export default function HomeDesigner({
      photos come from the plant and other lots), so leaving a surface as
      photographed is sent as "not chosen", never as a finish. */
   const chosen = (g: MaterialGroup) => !!finishOf(g).color;
-  const summary = groups.map((g) => `${g.short}: ${chosen(g) ? finishOf(g).label : "not chosen"}`);
+  const summary = groups.map((g) => {
+    const f = finishOf(g);
+    return `${g.short}: ${chosen(g) ? `${f.label}${f.door ? `, ${f.door.style.toLowerCase()}` : ""}` : "not chosen"}`;
+  });
 
   async function send(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (QUESTIONS.some((q) => !answers[q.name])) {
+      setMissing(true);
+      return;
+    }
+    setMissing(false);
     setStatus("sending");
     const form = Object.fromEntries(new FormData(e.currentTarget));
     try {
@@ -387,6 +432,7 @@ export default function HomeDesigner({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...form,
+          ...answers,
           home: `The ${name} (${series} Series)`,
           design: summary.join("; "),
         }),
@@ -484,7 +530,11 @@ export default function HomeDesigner({
                             ?? "repeating-linear-gradient(135deg, rgb(0 0 0 / 0.08) 0 2px, transparent 2px 8px), #fff",
                         }}
                       >
-                        {f.swatch && <img src={f.swatch} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />}
+                        {f.door ? (
+                          <img src={f.door.image} alt="" loading="lazy" className="absolute inset-0 h-full w-full bg-[#f4f2ee] object-contain p-1" />
+                        ) : (
+                          f.swatch && <img src={f.swatch} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+                        )}
                         {on && (
                           <span className="absolute top-1.5 right-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-clay text-white">
                             <Check className="h-3.5 w-3.5" />
@@ -498,6 +548,7 @@ export default function HomeDesigner({
                 );
               })}
             </ul>
+            <DoorCard finish={finishOf(group)} />
           </>
         )}
 
@@ -518,7 +569,11 @@ export default function HomeDesigner({
                         className="h-7 w-7 shrink-0 overflow-hidden border border-line"
                         style={{ background: f.color ?? "#fff" }}
                       >
-                        {f.swatch && <img src={f.swatch} alt="" className="h-full w-full object-cover" />}
+                        {f.door ? (
+                          <img src={f.door.image} alt="" className="h-full w-full bg-[#f4f2ee] object-contain" />
+                        ) : (
+                          f.swatch && <img src={f.swatch} alt="" className="h-full w-full object-cover" />
+                        )}
                       </span>
                       <span className="flex-1 text-sm text-muted">{g.short}</span>
                       <span className={`text-sm font-medium ${chosen(g) ? "" : "text-muted"}`}>
@@ -529,24 +584,43 @@ export default function HomeDesigner({
                 );
               })}
             </ul>
-            <p className="mt-6 text-muted">
-              Send us your design and we&rsquo;ll call you to go over it and give you a quote.
+            <h3 className="display mt-8 text-2xl">Love it? Let&rsquo;s make it yours</h3>
+            <p className="mt-1 text-muted">
+              Three quick taps and how to reach you. We&rsquo;ll call with a quote on your {name}.
             </p>
             <form onSubmit={send} className="mt-4 space-y-3">
+              {QUESTIONS.map((q) => (
+                <fieldset key={q.name} className="pb-2">
+                  <legend className="mb-2 font-bold text-ink">{q.label}</legend>
+                  <div role="radiogroup" aria-label={q.label} className="grid grid-cols-2 gap-2">
+                    {q.choices.map((c) => {
+                      const on = answers[q.name] === c;
+                      return (
+                        <button
+                          key={c}
+                          type="button"
+                          role="radio"
+                          aria-checked={on}
+                          onClick={() => setAnswers((a) => ({ ...a, [q.name]: c }))}
+                          className={`min-h-13 border-2 px-3 py-2 text-left text-sm font-medium leading-snug transition-colors ${
+                            on ? "border-night bg-night text-white" : "border-line bg-white text-ink hover:border-clay/40"
+                          }`}
+                        >
+                          {c}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  {missing && !answers[q.name] && (
+                    <p role="alert" className="mt-1.5 text-sm text-clay">
+                      Pick one so we know how to help.
+                    </p>
+                  )}
+                </fieldset>
+              ))}
               <input name="name" required autoComplete="name" placeholder="Your name *" aria-label="Your name" className={field} />
               <input name="phone" type="tel" required autoComplete="tel" placeholder="Phone *" aria-label="Phone" className={field} />
               <input name="email" type="email" required autoComplete="email" placeholder="Email *" aria-label="Email" className={field} />
-              <div className="relative">
-                <select name="buyerType" required defaultValue="" aria-label="What best describes you?" className={`${field} appearance-none pr-12`}>
-                  <option value="" disabled>
-                    What best describes you? *
-                  </option>
-                  {buyerTypes.map((t) => (
-                    <option key={t}>{t}</option>
-                  ))}
-                </select>
-                <ChevronDown className="pointer-events-none absolute top-1/2 right-4 h-4 w-4 -translate-y-1/2 text-muted" />
-              </div>
               <button
                 type="submit"
                 disabled={status === "sending"}

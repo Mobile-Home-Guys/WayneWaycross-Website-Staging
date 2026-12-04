@@ -2,6 +2,7 @@ import { DESIGNER_SERIES, type LiveOakSeries } from "./series";
 import decor from "./liveoak-decor.json";
 import { designerRegions } from "./regions.generated";
 import { decorTextures } from "./textures.generated";
+import { doorFor } from "./doors";
 import type { DesignerPhotos, Finish, Material, MaterialGroup } from "./types";
 
 export type { DesignerPhotos, Finish, Material, MaterialGroup } from "./types";
@@ -130,6 +131,7 @@ export function groupsFor(slug: string, photos: DesignerPhotos): MaterialGroup[]
         color: f.color,
         swatch: SWATCHES + f.swatch.replace(/^swatches\//, ""),
         texture: textureFor(f.id, s.material),
+        door: s.material === "cabinets" || s.material === "vanity" ? doorFor(f.id) : undefined,
       }));
     if (!offered.length) return [];
     return [

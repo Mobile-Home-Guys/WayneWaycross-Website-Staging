@@ -64,6 +64,8 @@ export type Finish = {
    * pattern to keep, and how much of the photograph's own pattern stays under it.
    */
   texture?: { src: string; amp: number; detail: number };
+  /** Cabinets only: the real door this finish is built with (`./doors.ts`). */
+  door?: { style: string; image: string };
 };
 
 export type MaterialGroup = {
