@@ -32,6 +32,8 @@ export async function POST(request: Request) {
   }
 
   const ghl = await writeLead({
+    form: fromDesigner ? "home-designer" : "quote",
+    final: true,
     name: lead.name,
     email: lead.email,
     phone: lead.phone,
@@ -64,10 +66,9 @@ export async function POST(request: Request) {
 
   const hook = process.env.LEAD_WEBHOOK_URL;
   if (!hook) {
-    if (!savedInGhl) console.log("Quote request (no GHL or LEAD_WEBHOOK_URL):", lead);
-    return savedInGhl || ghl === "not configured"
-      ? Response.json({ ok: true })
-      : Response.json({ error: "Could not deliver lead" }, { status: 502 });
+    /* Nothing took the lead: the form shows the error with the phone number. */
+    if (!savedInGhl) console.error("Quote request NOT delivered (no GHL or LEAD_WEBHOOK_URL):", lead);
+    return savedInGhl ? Response.json({ ok: true }) : Response.json({ error: "Could not deliver lead" }, { status: 502 });
   }
 
   const res = await fetch(hook, {

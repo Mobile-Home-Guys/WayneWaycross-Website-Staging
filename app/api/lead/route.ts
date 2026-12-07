@@ -68,6 +68,11 @@ export async function POST(request: Request) {
 
   const prior = readIds(body.token);
   const result = await writeLead({
+    form: form.kind,
+    /* Only the last step cycles the lead tag: every step posts here, and the
+       lead workflow should fire once per lead, not once on "started" and
+       again on "completed". */
+    final: done,
     name,
     email,
     phone,
@@ -80,11 +85,13 @@ export async function POST(request: Request) {
   });
 
   if (typeof result === "string") {
+    /* Not configured is a failure too: nothing took the lead, so the buyer is
+       shown the error with the phone number rather than a success. */
     if (result === "not configured") {
-      console.log(`${form.noteTitle} (GHL not configured):`, { step, home, name, email, phone, answers });
-      return Response.json({ ok: true });
+      console.error(`${form.noteTitle} NOT delivered (GHL not configured):`, { step, home, name, email, phone, answers });
+    } else {
+      console.error(`${form.noteTitle} failed to reach GHL:`, result);
     }
-    console.error(`${form.noteTitle} failed to reach GHL:`, result);
     /* Only the first step must land; later steps should not block the buyer. */
     return step === 1 ? Response.json({ error: "Could not save" }, { status: 502 }) : Response.json({ ok: true });
   }
