@@ -6,6 +6,14 @@
  * same names our other dealer sites use). Without them nothing is sent and
  * callers fall back to logging the lead.
  *
+ * Tags follow the agency's standard website-lead setup: the upsert carries no
+ * tags (on an existing contact it would replace every tag it has); `website`,
+ * `website-<form>` and the form's own tags are added through the tag
+ * endpoint; and on a finished lead the lead tag (`GHL_LEAD_TAG`, default
+ * `MHG_WEBSITE_LEAD`, empty switches it off) is removed and re-added, because
+ * GHL fires "Contact Tag Added" on the change, not the state, so a returning
+ * visitor would otherwise start no workflow.
+ *
  * This file never creates, renames or deletes a GHL custom field. Answers
  * always land in one contact note that is updated as the buyer goes; an
  * answer also fills a custom field when the sub-account already has one
@@ -65,11 +73,22 @@ async function existingFields(token: string, locationId: string) {
   return fieldCache.byName;
 }
 
+const leadTag = () =>
+  process.env.GHL_LEAD_TAG === undefined ? "MHG_WEBSITE_LEAD" : process.env.GHL_LEAD_TAG.trim();
+
 export type LeadWrite = {
+  /** Short form id; becomes the `website-<form>` tag. */
+  form: string;
+  /**
+   * A finished lead: cycles the lead tag. False for a step-form post that is
+   * not the last step, so the workflow fires once per lead, not per step.
+   */
+  final: boolean;
   name: string;
   email: string;
   phone: string;
   source: string;
+  /** The form's own tags, on top of `website` and `website-<form>`. */
   tags: string[];
   /** Question label → answer, in order. */
   answers: [string, string][];
@@ -95,7 +114,7 @@ export async function writeLead(lead: LeadWrite): Promise<{ contactId: string; n
       return id && value ? [{ id, field_value: value }] : [];
     });
     const [firstName, ...rest] = lead.name.trim().split(/\s+/);
-    const res = await call<{ contact?: { id?: string } }>(token, "POST", "/contacts/upsert", {
+    const res = await call<{ new?: boolean; contact?: { id?: string; tags?: string[] } }>(token, "POST", "/contacts/upsert", {
       locationId,
       name: lead.name,
       firstName,
@@ -104,13 +123,20 @@ export async function writeLead(lead: LeadWrite): Promise<{ contactId: string; n
       phone: lead.phone,
       source: lead.source,
       ...(customFields.length ? { customFields } : {}),
+      /* No `tags` here: see the top of this file. */
     });
     const contactId = res.contact?.id;
     if (!contactId) throw new Error("upsert answered without a contact id");
 
     /* Tags are added, never replaced, so the contact keeps any it had. */
-    if (lead.tags.length) {
-      await call(token, "POST", `/contacts/${contactId}/tags`, { tags: lead.tags }).catch(() => null);
+    const tags = [...new Set(["website", `website-${lead.form}`, ...lead.tags])];
+    await call(token, "POST", `/contacts/${contactId}/tags`, { tags }).catch((err) =>
+      console.error("[ghl] website tags failed", err),
+    );
+    if (lead.final) {
+      await cycleLeadTag(token, contactId, res.new === true, res.contact?.tags ?? []).catch((err) =>
+        console.error("[ghl] lead tag failed", err),
+      );
     }
 
     let noteId = lead.contactId === contactId ? lead.noteId : undefined;
@@ -129,6 +155,20 @@ export async function writeLead(lead: LeadWrite): Promise<{ contactId: string; n
   } catch (err) {
     return (err as Error).message;
   }
+}
+
+/** Puts the lead tag on the contact, removing it first if it may already be there. */
+async function cycleLeadTag(token: string, contactId: string, isNew: boolean, existing: string[]) {
+  const tag = leadTag();
+  if (!tag) return;
+  const mayHaveIt =
+    !isNew && (existing.length === 0 || existing.some((t) => t.toLowerCase() === tag.toLowerCase()));
+  if (mayHaveIt) {
+    await call(token, "DELETE", `/contacts/${contactId}/tags`, { tags: [tag] }).catch((err) =>
+      console.warn("[ghl] could not remove the lead tag before re-adding it", err),
+    );
+  }
+  await call(token, "POST", `/contacts/${contactId}/tags`, { tags: [tag] });
 }
 
 /* The browser carries the contact and note ids between steps in a signed
