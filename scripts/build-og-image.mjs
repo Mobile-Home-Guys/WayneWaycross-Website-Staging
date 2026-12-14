@@ -12,7 +12,10 @@
  * Re-run it after changing the photograph, logo or words, and commit the
  * output; keep the alt text in `app/lib/seo.ts` in step with `og.alt`.
  */
-import sharp from "sharp";
+import { createRequire } from "node:module";
+// sharp comes with Next.js (an optional dependency of next), so it is loaded
+// through next rather than added to package.json.
+const sharp = createRequire(createRequire(import.meta.url).resolve("next/package.json"))("sharp");
 import { writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
