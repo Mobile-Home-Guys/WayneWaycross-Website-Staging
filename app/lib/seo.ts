@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { site } from "./site";
 
-/** Default social share image in /public, 1200×630. */
+/** Default social share image in /public, 1200×630, built by scripts/build-og-image.mjs. */
 export const ogImage = {
   url: "/og-image.jpg",
   width: 1200,
   height: 630,
-  alt: `${site.fullName} logo over the living room of a model home`,
+  alt: `${site.fullName} — mobile homes for sale in Waycross, Georgia`,
 };
 
 /**
